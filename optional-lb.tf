@@ -105,3 +105,12 @@ variable "retain_non_aliased_listener_rules" {
   default     = true
   type        = bool
 }
+variable "waf_tier" {
+  description = "WAF tier classification tag value, written to the pbs:waf-tier tag. One of protected or read-only. Applied after var.tags, so it cannot be overridden through them."
+  default     = "protected"
+  type        = string
+  validation {
+    condition     = contains(["protected", "read-only"], var.waf_tier)
+    error_message = "The waf_tier variable must be one of [protected, read-only]."
+  }
+}
